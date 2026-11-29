@@ -43,7 +43,7 @@ jobs:
                   npm run build
 
             - name: PR preview
-              uses: open-resource-discovery/pr-preview-action@c892f0b412ce189a215795fc15c78bb5f1815afd # main
+              uses: open-resource-discovery/pr-preview-action@62e4c0386237afe18e0ab9a630b8a8ca6bd78e2b # main
               with:
                   fork: true
                   target-repo: open-resource-discovery/pr-preview
