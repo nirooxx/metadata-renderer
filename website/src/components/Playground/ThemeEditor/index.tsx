@@ -735,7 +735,7 @@ function ComponentColorControl({
 }
 
 type Props = {
-    target?: RefObject<HTMLDivElement>;
+    target?: RefObject<HTMLDivElement | null>;
     onThemeChange: (theme: RendererTheme) => void;
     file?: string;
     onClose?: () => void;

@@ -2,7 +2,7 @@
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    align-items: flex-start;
+    align-items: center;
     user-select: none;
     padding: 1ch;
     gap: 1ch;
@@ -26,18 +26,44 @@
     gap: 1ch;
 }
 
+.typeLabel {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    min-width: 0;
+}
+
+.mobileActions {
+    display: none;
+}
+
 .themeToggle {
     border: 1px solid var(--border, var(--ifm-color-emphasis-300));
     border-radius: var(--ifm-global-radius);
     background-color: var(--muted, var(--ifm-background-color));
     color: var(--foreground, var(--ifm-font-color-base));
     padding: 2px 10px;
+    min-height: 32px;
     cursor: pointer;
     font: inherit;
 }
 
 .themeToggle:hover:not(:disabled) {
     background-color: var(--ifm-color-emphasis-200);
+}
+
+.themeToggle[aria-expanded='true'],
+.settingsButton[aria-expanded='true'] {
+    border-color: var(--ifm-color-primary);
+    color: var(--ifm-color-primary);
+}
+
+.themeToggle:focus-visible,
+.settingsButton:focus-visible,
+.select-format:focus-visible {
+    outline: 2px solid var(--ifm-color-primary);
+    outline-offset: 2px;
 }
 
 .themeToggle:disabled {
@@ -52,4 +78,68 @@
     color: var(--foreground, var(--ifm-font-color-base));
     font: inherit;
     padding: 3px 6px 4px 6px;
+    min-height: 32px;
+}
+
+.settingsButton {
+    position: relative;
+    height: 36px;
+    width: 36px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--ifm-global-radius);
+    background: transparent;
+    color: var(--ifm-font-color-base);
+}
+
+.settingsButton::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
+}
+
+.settingsButton:hover {
+    background: var(--ifm-color-emphasis-200);
+}
+
+@media (max-width: 996px) {
+    .header {
+        padding: 8px 12px;
+        flex-wrap: nowrap;
+        gap: 8px;
+    }
+
+    .headerLeft {
+        display: none;
+    }
+
+    .mobileActions {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: 44px;
+        min-height: 44px;
+    }
+
+    .headerRight {
+        flex: 1;
+        min-width: 0;
+        justify-content: flex-end;
+    }
+
+    .typeLabel {
+        width: 100%;
+        justify-content: flex-end;
+    }
+
+    .select-format {
+        min-width: 0;
+        max-width: 100%;
+        flex: 1;
+        height: 36px;
+        min-height: 36px;
+        box-sizing: border-box;
+        font-size: 16px;
+    }
 }

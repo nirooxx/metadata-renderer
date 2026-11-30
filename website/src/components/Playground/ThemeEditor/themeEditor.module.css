@@ -407,3 +407,77 @@
 .clearBtn:hover {
     color: var(--ifm-font-color-base);
 }
+
+@media (max-width: 996px) {
+    .sidebar {
+        min-height: 0;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+
+    .sidebar > * {
+        flex-shrink: 0;
+    }
+
+    .sections {
+        flex: 0 0 auto;
+        overflow: visible;
+    }
+
+    .closeBtn,
+    .btn,
+    .clearBtn {
+        min-width: 44px;
+        min-height: 44px;
+    }
+
+    .closeBtn {
+        margin-top: 0;
+    }
+
+    .clearBtn {
+        height: 44px;
+    }
+
+    .select,
+    .hexInput,
+    .exportCode {
+        min-height: 44px;
+        font-size: 16px;
+    }
+
+    .control {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .hexInput {
+        min-width: 0;
+    }
+
+    .colorInput {
+        width: 44px;
+        height: 44px;
+    }
+
+    .rangeInput,
+    .sectionTitle,
+    .componentGroupHeader {
+        min-height: 44px;
+    }
+
+    .toggleSwitch {
+        width: 44px;
+        height: 44px;
+    }
+
+    .toggleSlider {
+        inset: 12px 4px;
+    }
+
+    .sidebar :is(button, input, select, textarea, summary):focus-visible,
+    .toggleSwitch input:focus-visible + .toggleSlider {
+        outline: 2px solid var(--ifm-color-primary);
+        outline-offset: 2px;
+    }
+}

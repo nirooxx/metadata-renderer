@@ -168,7 +168,7 @@ export default function OptionsEditor({
                     <p className={s.subtitle}>Configure renderer behaviour</p>
                 </div>
                 {onClose && (
-                    <button type="button" className={s.closeBtn} onClick={onClose} title="Close">
+                    <button type="button" className={s.closeBtn} onClick={onClose} aria-label="Close options editor">
                         ✕
                     </button>
                 )}

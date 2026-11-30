@@ -200,3 +200,57 @@
     color: var(--ifm-color-emphasis-600);
     margin-bottom: 0.15rem;
 }
+
+@media (max-width: 996px) {
+    .sidebar {
+        min-height: 0;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+
+    .sidebar > * {
+        flex-shrink: 0;
+    }
+
+    .sections {
+        flex: 0 0 auto;
+        overflow: visible;
+    }
+
+    .closeBtn {
+        min-width: 44px;
+        min-height: 44px;
+        margin-top: 0;
+    }
+
+    .sectionTitle,
+    .row,
+    .radioLabel {
+        min-height: 44px;
+    }
+
+    .radioGroup {
+        flex-wrap: wrap;
+    }
+
+    .select,
+    .textInput {
+        min-height: 44px;
+        font-size: 16px;
+    }
+
+    .toggleSwitch {
+        width: 44px;
+        height: 44px;
+    }
+
+    .toggleSlider {
+        inset: 12px 4px;
+    }
+
+    .sidebar :is(button, input, select, summary):focus-visible,
+    .toggleSwitch input:focus-visible + .toggleSlider {
+        outline: 2px solid var(--ifm-color-primary);
+        outline-offset: 2px;
+    }
+}

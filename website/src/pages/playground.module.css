@@ -2,14 +2,18 @@
     display: flex;
     flex-direction: column;
     height: calc(100vh - var(--ifm-navbar-height));
+    height: calc(100dvh - var(--ifm-navbar-height));
+    min-width: 0;
     overflow: hidden;
     background: var(--color-bg-primary);
     font-family: var(--font-stack), serif;
 }
 
 .Container {
+    position: relative;
     display: flex;
     flex: 1;
+    min-width: 0;
     min-height: 0;
     width: 100%;
     overflow: hidden;
@@ -20,11 +24,13 @@
     display: flex;
     flex-direction: column;
     min-height: 0;
+    min-width: 0;
     height: 100%;
 }
 
 .ThemePanel {
     height: 100%;
+    min-height: 0;
     padding: 0;
     background: var(--color-bg-secondary);
     overflow: hidden;
@@ -35,17 +41,15 @@
     flex-direction: column;
 }
 
-.Panel[data-panel-size='0.0'] .ThemePanel {
-    opacity: 0;
-    pointer-events: none;
+.SettingsPanel[data-settings-open='false'] .ThemePanel {
+    visibility: hidden;
 }
 
 .LeftPanel {
     height: 100%;
     padding: 0;
     background: var(--color-bg-secondary);
-    overflow-y: auto;
-    overflow-x: hidden;
+    overflow: hidden;
     border-right: 1px solid var(--color-border);
     min-width: 0;
     transition: opacity 200ms ease;
@@ -59,21 +63,11 @@
     pointer-events: none;
 }
 
-.MiddlePanel {
-    height: 100%;
-    padding: 0;
-    background: var(--color-bg-primary);
-    display: flex;
-    flex-direction: column;
-    overflow: auto;
-}
-
 .RightPanel {
     height: 100%;
     padding: 0;
     background: var(--color-bg-secondary);
-    overflow-y: auto;
-    overflow-x: hidden;
+    overflow: hidden;
     border-left: 1px solid var(--color-border);
     min-width: 0;
     transition: opacity 200ms ease;
@@ -121,26 +115,6 @@
     background: #0860ca;
     width: 4px;
     box-shadow: 0 0 0 2px rgba(8, 96, 202, 0.15);
-}
-
-/* Desktop and tablet responsive design */
-@media (max-width: 1200px) and (min-width: 769px) {
-    .LeftPanel {
-        padding: 0;
-    }
-    .MiddlePanel {
-        padding: 0;
-    }
-    .RightPanel {
-        padding: 0;
-    }
-}
-
-/* Ensure resizable layout is only used on desktop */
-@media (max-width: 768px) {
-    .Container {
-        display: none; /* Hide on mobile - handled by MobileLayout */
-    }
 }
 
 /* Double-click hint */
@@ -202,4 +176,284 @@
 .HiddenHandle {
     width: 0;
     pointer-events: none;
+}
+
+.Toolbar {
+    flex-shrink: 0;
+}
+
+.WorkspaceHost {
+    display: flex;
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+}
+
+.WorkspaceGroup {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+}
+
+.SettingsBackdrop {
+    display: none;
+}
+
+.SettingsHeader,
+.SettingsTabs {
+    display: none;
+}
+
+.SettingsContent,
+.PaneContent {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    overflow: auto;
+}
+
+.SettingsTabPanel {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+}
+
+.SettingsTabPanel[hidden] {
+    display: none;
+}
+
+.PaneContent > div {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.PaneContent::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+.PaneContent::-webkit-scrollbar-thumb {
+    background: var(--color-text-tertiary);
+    border-radius: 4px;
+}
+
+@media (max-width: 996px) {
+    .PageContent {
+        overflow-y: auto;
+    }
+
+    .WorkspaceGroup {
+        /* Set the mobile direction before the viewport hook hydrates. */
+        flex-direction: column !important;
+    }
+
+    .ResizeHandle {
+        display: none;
+    }
+
+    .WorkspacePanel {
+        /* Expanded panes use the splitter's inline sizes; collapsed headers keep their own height. */
+        height: auto !important;
+    }
+
+    .WorkspacePanel[data-mobile-collapsed='true'] {
+        flex: 0 0 auto !important;
+    }
+
+    .WorkspacePanel[data-mobile-collapsed='true'] .PaneContent {
+        display: none;
+    }
+
+    .WorkspacePanel[data-mobile-collapsed='true'] .LeftPanel,
+    .WorkspacePanel[data-mobile-collapsed='true'] .RightPanel {
+        height: auto;
+    }
+
+    .LeftPanel,
+    .RightPanel {
+        border: 0;
+    }
+
+    /* Desktop collapse sizes must not hide the mobile pane headers or content. */
+    .Panel[data-panel-size='0.0'] .LeftPanel,
+    .Panel[data-panel-size='0.0'] .RightPanel {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    .RightPanel {
+        border-top: 1px solid var(--color-border);
+    }
+
+    .PaneResizeHandle[data-mobile-enabled='true'] {
+        display: block;
+        flex: none;
+        width: 100%;
+        height: 12px;
+        padding: 0;
+        margin: 0;
+        cursor: row-resize;
+        touch-action: none;
+        background: var(--color-bg-secondary);
+    }
+
+    .PaneResizeHandle .ResizeHandleInner {
+        top: 50%;
+        bottom: auto;
+        left: 0;
+        width: 100%;
+        height: 1px;
+        transform: translateY(-50%);
+    }
+
+    .PaneResizeHandle::after {
+        width: 36px;
+        height: 3px;
+        border-radius: 2px;
+        background: var(--color-text-secondary);
+    }
+
+    .PaneResizeHandle:hover .ResizeHandleInner,
+    .PaneResizeHandle:focus-visible .ResizeHandleInner,
+    .PaneResizeHandle:active .ResizeHandleInner {
+        width: 100%;
+        height: 2px;
+        background: var(--ifm-color-primary);
+    }
+
+    .SettingsBackdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        border: 0;
+        padding: 0;
+        background: rgb(0 0 0 / 60%);
+        z-index: calc(var(--ifm-z-index-fixed, 200) + 1);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition:
+            opacity 200ms ease,
+            visibility 200ms ease;
+    }
+
+    .SettingsBackdrop[data-open='true'] {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+    }
+
+    .SettingsPanel {
+        position: fixed;
+        inset: 0 auto 0 0;
+        width: var(--ifm-navbar-sidebar-width, 83vw) !important;
+        max-width: 360px;
+        height: 100vh !important;
+        height: 100dvh !important;
+        z-index: calc(var(--ifm-z-index-fixed, 200) + 2);
+        transform: translateX(-100%);
+        visibility: hidden;
+        pointer-events: none;
+        transition:
+            transform 200ms ease,
+            visibility 200ms ease;
+        box-shadow: var(--shadow-md);
+    }
+
+    .SettingsPanel[data-settings-open='true'] {
+        transform: translateX(0);
+        visibility: visible;
+        pointer-events: auto;
+    }
+
+    .ThemePanel {
+        border: 0;
+        width: 100%;
+        box-sizing: border-box;
+        padding-inline: 16px;
+    }
+
+    .SettingsContent {
+        overflow: hidden;
+    }
+
+    .SettingsHeader,
+    .SettingsTabs {
+        display: flex;
+        align-items: center;
+        flex-shrink: 0;
+        gap: 16px;
+        padding: 8px 12px;
+        border-bottom: 1px solid var(--color-border);
+    }
+
+    .SettingsHeader {
+        justify-content: space-between;
+    }
+
+    .SettingsHeader h2 {
+        margin: 0;
+        font-size: 1rem;
+    }
+
+    .SettingsClose {
+        width: 36px;
+        height: 36px;
+        padding: 0;
+        color: var(--ifm-font-color-base);
+    }
+
+    .SettingsTabs {
+        height: auto;
+        min-height: 44px;
+        border-radius: 0;
+        padding: 0 12px;
+        overflow: visible;
+    }
+
+    .SettingsTabs button {
+        min-height: 44px;
+        padding: 6px 12px;
+        border: 0;
+        border-bottom: 2px solid transparent;
+        border-radius: 0;
+        background: transparent;
+        color: var(--ifm-font-color-base);
+        font: inherit;
+        font-size: 0.875rem;
+        cursor: pointer;
+    }
+
+    .SettingsTabs button {
+        flex: 1;
+    }
+
+    .SettingsTabs button[data-active] {
+        border-bottom-color: var(--ifm-color-primary);
+        color: var(--ifm-color-primary);
+        background: transparent;
+        box-shadow: none;
+        font-weight: 600;
+    }
+
+    .SettingsHeader button:focus-visible,
+    .SettingsTabs button:focus-visible {
+        outline: 2px solid var(--ifm-color-primary);
+        outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .SettingsPanel,
+        .SettingsBackdrop {
+            transition: none;
+        }
+    }
 }

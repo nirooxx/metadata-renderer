@@ -304,3 +304,94 @@ nav.navbar :is([class*='searchBar_'] > input, input.navbar__search-input, input[
 [class*='searchClearButton'] {
     cursor: pointer;
 }
+
+/* Search lives inside the navigation drawer at the Docusaurus mobile breakpoint. */
+@media (max-width: 996px) {
+    nav.navbar .navbar__inner .header-github-pill {
+        display: none !important;
+    }
+
+    nav.navbar .desktop-navbar-search {
+        display: none;
+    }
+
+    nav.navbar .navbar__inner .navbar__items {
+        min-width: 0;
+    }
+
+    nav.navbar .navbar__brand {
+        min-width: 0;
+    }
+
+    nav.navbar .navbar__title {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    nav.navbar .navbar-sidebar {
+        display: flex;
+        flex-direction: column;
+    }
+
+    nav.navbar .navbar-sidebar__brand {
+        flex: none;
+    }
+
+    nav.navbar .navbar-sidebar__items {
+        flex: 1;
+        min-height: 0;
+        height: auto;
+    }
+
+    nav.navbar .navbar-sidebar__item {
+        overflow-y: auto;
+    }
+
+    nav.navbar .mobile-navbar-search {
+        position: relative;
+        z-index: 1;
+        flex: none;
+        padding: 0.75rem var(--ifm-navbar-padding-horizontal);
+        border-bottom: 1px solid var(--c-sep);
+        --search-local-modal-width: 100%;
+        --search-local-modal-width-sm: 100%;
+    }
+
+    html[data-theme] nav.navbar .mobile-navbar-search .navbar__search {
+        width: 100%;
+        height: 44px;
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    html[data-theme] nav.navbar .mobile-navbar-search input.navbar__search-input {
+        width: 100% !important;
+        height: 100%;
+        padding-left: 2.25rem;
+        padding-right: 2.25rem !important;
+        font-size: 16px;
+    }
+
+    html[data-theme] nav.navbar .mobile-navbar-search input.navbar__search-input:focus {
+        outline: 2px solid var(--ifm-color-primary);
+    }
+
+    html[data-theme] nav.navbar .mobile-navbar-search [class*='searchHintContainer_'] {
+        display: none !important;
+    }
+
+    nav.navbar .mobile-navbar-search [class*='searchClearButton'] {
+        display: block;
+        min-width: 32px;
+        min-height: 32px;
+    }
+
+    nav.navbar .mobile-navbar-search [class*='searchBar_'] > [class*='dropdownMenu_'] {
+        width: 100%;
+        max-width: 100%;
+        max-height: 60dvh;
+        overflow-y: auto;
+    }
+}
