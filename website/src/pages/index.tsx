@@ -9,8 +9,7 @@ import OpenapiLight from '@site/static/img/formats/openapi/normal-light.svg';
 import OpenapiDark from '@site/static/img/formats/openapi/normal-dark.svg';
 import AsyncapiLight from '@site/static/img/formats/asyncapi/normal-light.svg';
 import AsyncapiDark from '@site/static/img/formats/asyncapi/normal-dark.svg';
-import A2aLight from '@site/static/img/formats/a2a/normal-light.svg';
-import A2aDark from '@site/static/img/formats/a2a/normal-dark.svg';
+import A2aLogo from '@site/static/img/formats/a2a/normal.svg';
 import McpLight from '@site/static/img/formats/mcp/normal-light.svg';
 import McpDark from '@site/static/img/formats/mcp/normal-dark.svg';
 import CsnLight from '@site/static/img/formats/csn-interop/normal-light.svg';
@@ -29,7 +28,7 @@ type FormatItem = {
 const FORMATS: FormatItem[] = [
     { id: 'openapi', label: 'OpenAPI', anchor: 'openapi', LogoLight: OpenapiLight, LogoDark: OpenapiDark },
     { id: 'asyncapi', label: 'AsyncAPI', anchor: 'asyncapi', LogoLight: AsyncapiLight, LogoDark: AsyncapiDark },
-    { id: 'a2a', label: 'A2A', anchor: 'a2a', LogoLight: A2aLight, LogoDark: A2aDark },
+    { id: 'a2a', label: 'A2A', anchor: 'a2a', LogoLight: A2aLogo },
     { id: 'mcp', label: 'MCP', anchor: 'mcp', LogoLight: McpLight, LogoDark: McpDark },
     { id: 'csn', label: 'CSN:interop', anchor: 'csn-interop', LogoLight: CsnLight, LogoDark: CsnDark },
     {
@@ -52,9 +51,9 @@ function SupportedTypes(): React.JSX.Element {
                     {FORMATS.map(({ id, label, anchor, LogoLight, LogoDark }) => {
                         const Logo = colorMode === 'light' ? LogoLight : (LogoDark ?? LogoLight);
                         return (
-                            <li key={id} className={styles.typeItem}>
+                            <li key={id} className={styles.typeItem} data-format={id}>
                                 <Link to={`/docs/Supported#${anchor}`} className={styles.typeLink} aria-label={label}>
-                                    <div className={styles.logoContainer} data-format={id}>
+                                    <div className={styles.logoContainer}>
                                         <Logo className={styles.logo} aria-hidden="true" />
                                     </div>
                                 </Link>

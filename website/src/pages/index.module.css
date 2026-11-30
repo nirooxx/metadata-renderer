@@ -109,6 +109,16 @@
     transition: transform 0.2s ease;
 }
 
+.typeItem[data-format='a2a'] {
+    padding: 8px;
+
+    .logo {
+        width: 176px;
+        max-width: none;
+        max-height: none;
+    }
+}
+
 @media (max-width: 600px) {
     .logo {
         max-width: 90px;
@@ -116,5 +126,8 @@
     }
     .typeItem {
         min-width: 120px;
+    }
+    .typeItem[data-format='a2a'] .logo {
+        width: 144px;
     }
 }
